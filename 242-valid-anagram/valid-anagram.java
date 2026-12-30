@@ -1,18 +1,34 @@
+
+import java.util.HashMap;
+
 class Solution {
+
+    static HashMap<Character, Integer> makefreqMap(String str) {
+
+        HashMap<Character, Integer> mp = new HashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            Character ch = str.charAt(i);
+
+            if (!mp.containsKey(ch)) {
+                mp.put(ch, 1);
+            } else {
+                int currFreq = mp.get(ch);
+                mp.put(ch, currFreq + 1);
+            }
+        }
+
+        return mp;
+    }
+
     public boolean isAnagram(String s, String t) {
-        int [] f = new int [26];
-        for(char c:s.toCharArray()){
-            f[c-'a']++;
 
-        }
-        for(char c:t.toCharArray()){
-            f[c-'a']--;
+        if (s.length() != t.length()) return false;
 
-        }
-        for(int i:f){
-            if(i!= 0) return false;
-        }
-        return true;
-   
+        HashMap<Character, Integer> mp1 = makefreqMap(s);
+        HashMap<Character, Integer> mp2 = makefreqMap(t);
+
+        return mp1.equals(mp2);
     }
 }
